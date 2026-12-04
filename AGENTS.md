@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Frontend-only demo: all site/admin content lives in localStorage via src/lib/store.ts (useSyncExternalStore, server snapshot = DEFAULTS) — client asked for no backend/database.
+- Admin auth is demo-only (localStorage flag checked in useEffect); not real security.
+- Images: local files in public/images are the reliable base; remote URLs go through SmartImage which falls back to local images on error.
